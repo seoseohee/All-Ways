@@ -56,6 +56,16 @@ def test_caution():
     assert result.status == PassageStatus.CAUTION
 
 
+def test_open_side():
+    """한쪽이 측정 한계보다 넓게 트인 곳"""
+    result = evaluate_passage(2000, 600, 100, 900)
+
+    assert result.status == PassageStatus.PASSABLE
+    assert result.width_mm == 2700
+    assert result.is_minimum is True
+    assert evaluate_passage(500, 600, 100, 900).is_minimum is False
+
+
 def test_invalid_sensor_value():
     """센서 측정 실패"""
     result = evaluate_passage(

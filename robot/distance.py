@@ -13,12 +13,21 @@ class DistanceReading:
     front_mm: float | None
 
 
+# VL53L0X가 돌려줄 수 있는 가장 큰 값. 범위 안에 물체가 없으면 이 근처 값(8190)이 나온다.
+SENSOR_MAX_MM = 8191
+
+
 def validate_distance(
     value: float | None,
     min_mm: float = 30,
     max_mm: float = 2000,
 ) -> float | None:
-    """측정값이 유효하면 반환하고, 아니면 None을 반환한다."""
+    """
+    측정값이 유효하면 반환하고, 아니면 None을 반환한다.
+
+    max_mm보다 먼 값은 측정 실패가 아니라 그 거리 안에 물체가 없다는
+    뜻이므로 max_mm로 바꿔 반환한다.
+    """
 
     if value is None or isinstance(value, bool):
         return None
@@ -29,10 +38,10 @@ def validate_distance(
     if not isfinite(value):
         return None
 
-    if not min_mm <= value <= max_mm:
+    if not min_mm <= value <= SENSOR_MAX_MM:
         return None
 
-    return float(value)
+    return float(min(value, max_mm))
 
 
 class DistanceSensorManager:

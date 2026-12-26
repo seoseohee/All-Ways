@@ -112,6 +112,15 @@
     return typeof value === "number" && Number.isFinite(value) ? value.toFixed(digits) : "—";
   }
 
+  // 센서 측정 한계(2 m)에 걸린 값은 "2000+"처럼 표시합니다.
+  function formatDistance(value) {
+    return formatNumber(value) + (value >= 2000 ? "+" : "");
+  }
+
+  function formatWidth(record) {
+    return formatNumber(record.width_mm) + (record.width_is_minimum ? "+" : "");
+  }
+
   function formatTime(epochSeconds) {
     if (!epochSeconds) return "—";
     return new Date(epochSeconds * 1000).toLocaleTimeString("ko-KR", { hour12: false });
@@ -144,14 +153,14 @@
     const r = sensorState.reading;
     badge.textContent = demo ? "예시값 · 시연" : "실측 연결됨";
     badge.className = `badge ${demo ? "amber" : "green"}`;
-    $("#right-value").textContent = formatNumber(r.right_mm);
-    $("#left-value").textContent = formatNumber(r.left_mm);
-    $("#front-value").textContent = formatNumber(r.front_mm);
+    $("#right-value").textContent = formatDistance(r.right_mm);
+    $("#left-value").textContent = formatDistance(r.left_mm);
+    $("#front-value").textContent = formatDistance(r.front_mm);
     $("#slope-value").textContent = formatNumber(r.slope_deg, 1);
     $("#sensor-footnote").textContent = demo ? "시연용 가상 데이터 · 실제 센서값이 아닙니다" : `측정 ${formatTime(r.measured_at)} · 센서 오류 없이 연결 중`;
     $("#ready-sensors").className = demo ? "demo" : "ready";
     $("#ready-sensors-text").textContent = demo ? "오프라인 예시 데이터" : "실측 센서값 수신 중";
-    $("#width-detail").textContent = `계산 폭 ${formatNumber(r.width_mm)} mm · 통행 기준 900 mm + 여유 50 mm`;
+    $("#width-detail").textContent = `계산 폭 ${formatWidth(r)} mm · 통행 기준 900 mm + 여유 50 mm`;
     setAssessment($("#front-assessment"), r.front_mm == null ? "unknown" : r.front_mm <= 300 ? "blocked" : "passable");
     const widthKey = r.width_mm == null ? "unknown" : r.width_mm < 900 ? "blocked" : r.width_mm < 950 ? "caution" : "passable";
     setAssessment($("#width-assessment"), widthKey);
@@ -214,7 +223,7 @@
       const order = records.length - reverseIndex;
       const status = r.passability || "unknown";
       const obstacleText = r.front_mm == null ? "확인 불가" : r.front_mm <= 300 ? "정지 기준 이내" : "기준 밖";
-      return `<tr><td><b>${order.toLocaleString("ko-KR")}</b><small>${formatTime(r.measured_at)} · ${escapeHtml(r.checkpoint || "")}</small></td><td><span class="result-pill ${status}">${statusText[status] || statusText.unknown}</span></td><td>${obstacleText}<small>${formatNumber(r.front_mm)} mm</small></td><td>${formatNumber(r.left_mm)} mm</td><td>${formatNumber(r.right_mm)} mm</td><td>${formatNumber(r.width_mm)} mm</td><td>${formatNumber(r.slope_deg, 1)}°<small>${r.slope_status || ""}</small></td></tr>`;
+      return `<tr><td><b>${order.toLocaleString("ko-KR")}</b><small>${formatTime(r.measured_at)} · ${escapeHtml(r.checkpoint || "")}</small></td><td><span class="result-pill ${status}">${statusText[status] || statusText.unknown}</span></td><td>${obstacleText}<small>${formatDistance(r.front_mm)} mm</small></td><td>${formatDistance(r.left_mm)} mm</td><td>${formatDistance(r.right_mm)} mm</td><td>${formatWidth(r)} mm</td><td>${formatNumber(r.slope_deg, 1)}°<small>${r.slope_status || ""}</small></td></tr>`;
     }).join("") : '<tr><td colspan="7" class="empty-row">아직 점검 기록이 없습니다.</td></tr>';
   }
 

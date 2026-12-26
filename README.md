@@ -31,7 +31,7 @@ A map app may say "five minutes on foot" for a route that a wheelchair cannot ta
 | **900 mm** | **8%** | **30 cm** |
 | Narrower is marked red, and up to 950 mm amber | Steeper is marked red | Steps or obstacles closer than this are marked red |
 
-These are the default limits in the code. They are not yet tuned to real wheelchairs. If a sensor gives no valid reading, the spot is marked "check again" instead of passable.
+These are the default limits in the code. They are not yet tuned to real wheelchairs. If a sensor gives no valid reading, the spot is marked "check again" instead of passable. The sensors see up to 2 m. If nothing is within that range, the space counts as open and the value is shown as "2000+".
 
 ## How It Works
 

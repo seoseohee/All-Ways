@@ -258,8 +258,11 @@ def _assess_reading(reading):
         reasons.append(width.reason)
     if slope_status in ("경사 심함", "확인 필요"):
         reasons.append(reading.get("slope_reason") or slope_status)
+    if width.is_minimum:
+        reasons.append("좌우 중 2 m 안에 벽이 없는 쪽이 있어 실제 폭은 계산값 이상입니다.")
     return {
         "width_mm": width.width_mm,
+        "width_is_minimum": width.is_minimum,
         "passability": status,
         "assessment_reason": " · ".join(reasons) if reasons else "현재 코드 기본 기준을 충족합니다.",
     }

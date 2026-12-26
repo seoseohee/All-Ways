@@ -6,6 +6,9 @@ from enum import Enum
 from math import isfinite
 
 
+MAX_RANGE_MM = 2000
+
+
 class PassageStatus(str, Enum):
     PASSABLE = "통행 가능"
     BLOCKED = "통행 불가"
@@ -20,12 +23,14 @@ class WidthResult:
     width_mm: float | None
     status: PassageStatus
     reason: str
+    # True면 한쪽 이상이 측정 한계보다 멀어 실제 폭이 width_mm 이상이라는 뜻
+    is_minimum: bool = False
 
 
 def is_valid_distance(
     distance_mm: float | None,
     min_range_mm: float = 30,
-    max_range_mm: float = 2000,
+    max_range_mm: float = MAX_RANGE_MM,
 ) -> bool:
     """거리센서 측정값의 유효성을 확인한다."""
 
@@ -125,6 +130,7 @@ def evaluate_passage(
         width_mm=width_mm,
         status=status,
         reason=reason,
+        is_minimum=max(left_mm, right_mm) >= MAX_RANGE_MM,
     )
 
 

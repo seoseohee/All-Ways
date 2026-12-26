@@ -47,6 +47,16 @@ def test_sensor_error_stop():
     assert state.motor == MotorCommand(0, 0)
 
 
+def test_open_front_keeps_driving():
+    """앞 2 m 안에 아무것도 없으면 멈추지 않는다"""
+    controller = make_controller(front=8190)
+
+    state = controller.update(0, 0, 1)
+
+    assert state.safety.status == SafetyStatus.CLEAR
+    assert state.motor == MotorCommand(40, 40)
+
+
 def test_width_evaluation():
     controller = make_controller(left=500, right=600)
 
