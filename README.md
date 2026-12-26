@@ -96,7 +96,7 @@ First, we compared five ways to train such a network on a public simulator drive
 |:---|:---|
 | Width, slope and obstacle checks | Work, covered by the tests |
 | Sensors, browser driving, image collection, training | In this repository |
-| Self-driving with the trained model | `ar.py`, run on the robot itself. It stops when something is closer than 11 cm |
+| Self-driving with the trained model | `ar.py`, run on the robot itself. Press D to turn on the front sensor, and it stops when something is closer than 11 cm |
 | Stopping by the 30 cm rule above | Used for marking only, not connected to the motors yet |
 | Starting self-driving from the browser, detours, routes for each type of user | In [branches of the team repository](https://github.com/SMWUAllWays/allways-robot/branches), not merged yet |
 | Accuracy on real routes | Not measured yet. Our targets are ±20 mm for width and ±2° for slope |
